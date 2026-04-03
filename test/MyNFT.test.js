@@ -1,3 +1,50 @@
+// このテストファイルで現在確認している内容（`describe` ごと）
+// - Deployment（デプロイ・初期状態の確認）
+//   - `owner()`: デプロイ直後の owner が deployer であること
+//   - `name()` / `symbol()`: NFT 名とシンボルが期待値どおりであること
+//   - `balanceOf(address)`: 初期保有数が 0 であること
+//   - 今後追加したいテスト
+//     - `supportsInterface(bytes4)`: ERC165 / ERC721 / ERC721Metadata の interfaceId 対応確認
+// - Minting（NFT の発行）
+//   - `mint(address)`: owner が NFT を mint できること
+//   - `mint(address)`: mint のたびに tokenId が連番で増えること
+//   - `mint(address)`: non-owner は mint できず revert すること
+//   - `mint(address)`: 同一アドレスに複数回 mint できること
+//   - `mint(address)`: mint 時に `Transfer` イベントが発火すること
+//   - 今後追加したいテスト
+//     - `mint(address)`: `renounceOwnership()` 実行後に mint できないこと
+// - Token URI（メタデータ URI の取得）
+//   - `tokenURI(uint256)`: 存在するトークンで固定 URI を返すこと
+//   - `tokenURI(uint256)`: 複数トークンでも同じ URI を返すこと
+//   - 今後追加したいテスト
+//     - `tokenURI(uint256)`: トークンごとに異なる URI を返す実装にした場合の検証
+// - Transfer（NFT の転送）
+//   - `transferFrom(address,address,uint256)`: 所有者本人が転送できること
+//   - `transferFrom(address,address,uint256)`: 非所有者は無承認で転送できず revert すること
+//   - `approve(address,uint256)` + `transferFrom(address,address,uint256)`: 承認済みアドレスが転送できること
+//   - 今後追加したいテスト
+//     - `safeTransferFrom(address,address,uint256)`: 安全転送の正常系・異常系
+//     - `safeTransferFrom(address,address,uint256,bytes)`: `bytes` 付き安全転送
+// - Approval（承認設定）
+//   - `approve(address,uint256)`: 所有者が単体承認できること
+//   - `approve(address,uint256)`: 承認時に `Approval` イベントが発火すること
+//   - `setApprovalForAll(address,bool)`: 一括承認を設定できること
+//   - 今後追加したいテスト
+//     - `approve(address,uint256)`: `address(0)` を指定した承認解除
+//     - `setApprovalForAll(address,bool)`: `false` を指定した一括承認解除
+// - Ownership（コントラクト所有権の管理）
+//   - `transferOwnership(address)`: owner が所有権を移譲できること
+//   - `transferOwnership(address)`: non-owner は所有権を移譲できず revert すること
+//   - `transferOwnership(address)` + `mint(address)`: 新しい owner が mint できること
+//   - 今後追加したいテスト
+//     - `renounceOwnership()`: 所有権放棄そのものの確認
+// - Edge Cases（境界値・異常系）
+//   - `ownerOf(uint256)`: 存在しない tokenId の参照で revert すること
+//   - `tokenURI(uint256)`: 存在しない tokenId の参照で revert すること
+//   - `mint(address)`: `address(0)` への mint が revert すること
+//   - 今後追加したいテスト
+//     - `balanceOf(address)`: `address(0)` 指定時の revert 確認
+
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 
